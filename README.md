@@ -69,4 +69,4 @@ It also contains instruction to generate checkout URL for user to create dummy p
 ## Related skills
 
 - [`npx -y github:CHIPAsia/skill`](https://github.com/CHIPAsia/skill) — this one (CHIP Collect)
-- [`npx -y github:CHIPAsia/skill-send`](https://github.com/CHIPAsia/skill-send) — CHIP Send *(coming soon)*
+- [`npx -y github:CHIPAsia/skill-send`](https://github.com/CHIPAsia/skill-send) — CHIP Send (payouts)
