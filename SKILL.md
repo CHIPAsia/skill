@@ -11,6 +11,31 @@ CHIP (chip-in.asia) is a Malaysian digital finance platform supporting FPX, cred
 
 ---
 
+## 📐 API Schema — Fetch, Don't Remember
+
+The authoritative source of truth for every endpoint is the CHIP
+Collect OpenAPI spec:
+
+- **OpenAPI YAML:** https://docs.chip-in.asia/openapi/chip-collect.yaml
+- **Rendered reference:** https://docs.chip-in.asia/chip-collect/api-reference/purchases/create
+
+**Do not hardcode endpoint paths in your integration code.** When
+you need an endpoint:
+
+1. Fetch the spec (or the rendered reference) and copy the path
+   verbatim.
+2. If a path you "remember" isn't in the spec, the spec wins —
+   your memory is wrong.
+3. If you build a client library, generate it from the spec (e.g.
+   with `openapi-generator` or `orval`) rather than writing paths
+   by hand.
+
+The endpoints referenced in this file (Create Purchase, Retrieve
+Purchase, Refund, etc.) are kept here as **worked examples**, not
+as the canonical list. Always cross-check the spec.
+
+---
+
 ## ⚡ Before You Begin — Clarify Intent
 
 **Always ask the user this before writing any code:**
@@ -72,8 +97,26 @@ Proceed with the steps below to wire CHIP into a real backend.
 | Base URL | `https://gate.chip-in.asia/api/v1/` |
 | Auth | `Authorization: Bearer <YOUR_SECRET_KEY>` |
 | Content-Type | `application/json` |
+| OpenAPI spec | https://docs.chip-in.asia/openapi/chip-collect.yaml |
 | Docs | https://docs.chip-in.asia/chip-collect/api-reference/purchases/create |
 | GitHub SDKs | https://github.com/CHIPAsia |
+
+> ⚠️ **URL conventions for AI agents (read this first):**
+>
+> All resource paths in the CHIP Collect API are **PLURAL with a
+> trailing slash** — even when referring to a single resource.
+>
+> | Concept | ✗ Don't guess | ✓ Use this |
+> |---|---|---|
+> | One purchase | `/api/v1/purchase/<id>/` | `/api/v1/purchases/<id>/` |
+> | One client | `/api/v1/client/<id>/` | `/api/v1/clients/<id>/` |
+> | One webhook | `/api/v1/webhook/<id>/` | `/api/v1/webhooks/<id>/` |
+> | List purchases | `/api/v1/purchase/` | `/api/v1/purchases/` |
+>
+> **Rule: never invent a path.** If a path you "remember" isn't in
+> the OpenAPI spec, the spec wins — your memory is wrong. Fetch the
+> [OpenAPI spec](https://docs.chip-in.asia/openapi/chip-collect.yaml)
+> before calling any endpoint you haven't called before.
 
 ---
 
