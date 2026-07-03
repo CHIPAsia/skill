@@ -101,23 +101,6 @@ Proceed with the steps below to wire CHIP into a real backend.
 | Docs | https://docs.chip-in.asia/chip-collect/api-reference/purchases/create |
 | GitHub SDKs | https://github.com/CHIPAsia |
 
-> ⚠️ **URL conventions for AI agents (read this first):**
->
-> All resource paths in the CHIP Collect API are **PLURAL with a
-> trailing slash** — even when referring to a single resource.
->
-> | Concept | ✗ Don't guess | ✓ Use this |
-> |---|---|---|
-> | One purchase | `/api/v1/purchase/<id>/` | `/api/v1/purchases/<id>/` |
-> | One client | `/api/v1/client/<id>/` | `/api/v1/clients/<id>/` |
-> | One webhook | `/api/v1/webhook/<id>/` | `/api/v1/webhooks/<id>/` |
-> | List purchases | `/api/v1/purchase/` | `/api/v1/purchases/` |
->
-> **Rule: never invent a path.** If a path you "remember" isn't in
-> the OpenAPI spec, the spec wins — your memory is wrong. Fetch the
-> [OpenAPI spec](https://docs.chip-in.asia/openapi/chip-collect.yaml)
-> before calling any endpoint you haven't called before.
-
 ---
 
 ## Step 1 — Get Your Credentials & Generate `.env`
