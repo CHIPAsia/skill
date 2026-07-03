@@ -10,14 +10,22 @@ A distributable **AI agent skill** (a `SKILL.md` prompt/instruction file) for in
 
 ```
 SKILL.md             ← authoritative content. Edit this file.
-chip-skill/SKILL.md  ← identical copy. Output of the installer; do not edit by hand.
+chip-skill/SKILL.md  ← mirror produced by `bin/install.cjs`. Gitignored;
+                        regenerated locally by the installer or by
+                        `npx github:CHIPAsia/skill`. The mirror exists
+                        so merchants can inspect what they got, but is
+                        not stored in the repo.
 bin/install.cjs      ← the installer (CommonJS, no deps).
 package.json         ← version + bin entry + repository URL. No production deps.
 README.md            ← merchant-facing install instructions.
 LICENSE              ← MIT.
 ```
 
-`SKILL.md` (root) is the single source of truth. `chip-skill/SKILL.md` is a copy produced by `bin/install.cjs` and committed for inspection only; any change to it must be accompanied by an identical change to the root file.
+`SKILL.md` (root) is the single source of truth. The mirror at
+`chip-skill/SKILL.md` is intentionally not tracked — it is regenerated
+whenever a merchant installs the skill, and would silently go stale
+if committed. If you want to inspect the installed mirror locally, run
+`node bin/install.cjs`.
 
 ## How merchants install it
 
@@ -40,9 +48,12 @@ There is nothing to build, lint, or test. The day-to-day operations are:
   node bin/install.cjs
   # → copies ./SKILL.md into ./chip-skill/SKILL.md
   ```
-- **Verify the two SKILL.md files are in sync** (should print no diff):
+- **Verify the installer output is current** (regenerate then diff):
   ```bash
-  diff SKILL.md chip-skill/SKILL.md
+  node bin/install.cjs
+  # The diff check from prior versions is no longer applicable:
+  # chip-skill/SKILL.md is gitignored, so it isn't in the repo to diff against.
+  # Trust the installer — that's its job.
   ```
 - **Cut a new version** (merchants pin to tags via the `#vX.Y.Z` install form):
   ```bash
@@ -57,7 +68,8 @@ There is nothing to build, lint, or test. The day-to-day operations are:
 
 ## What "done" looks like for a change
 
-- If you touched `SKILL.md`, mirror the change into `chip-skill/SKILL.md` in the same commit.
+- If you touched `SKILL.md`, no other file in the repo needs to change —
+  the mirror is regenerated on install.
 - If you touched the install command or repo URL, update `README.md` and `package.json` together (the GitHub casing is `CHIPAsia` — capital A, no hyphen).
 - Don't introduce a build step, dependency, or test framework. If a change seems to need one, it almost certainly doesn't.
 - Don't add `node_modules`, lockfiles, or CI config — none exist and none are needed for a content-only repo.
