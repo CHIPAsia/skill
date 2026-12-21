@@ -2,7 +2,7 @@
 
 1. Trace each in-scope webhook, callback, browser return and poll from input to the code that marks an order paid or delivers goods. Include shared status helpers and database writes. Record the file and function for each decision. Treat comments as leads. Verify current behavior in executable code and label deployment settings unverified unless observed.
 
-2. Read [Payment status](payment-status.md). For **each path**, trace a Purchase with `status: "paid"` and `marked_as_paid: true` through the actual conditions. Keep the ID, brand, amount and currency identical to a valid payment. Follow status-only helpers through to fulfillment.
+2. Read [Payment status](payment-status.md). For each path, simulate a paid purchase with `marked_as_paid: true` and otherwise valid fields; fail if it fulfils. Keep the ID, brand, amount and currency identical to a valid payment, and follow status-only helpers through to fulfillment.
 
    - **Fail** if the path would deliver goods or grant access as a gateway payment. Discarding the flag and accepting `paid` is a failure, not evidence that manual payments are irrelevant.
    - **Pass** if the path blocks automatic fulfillment or requires separate authorized reconciliation.

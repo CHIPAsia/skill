@@ -4,7 +4,7 @@ Use `POST /clients/` to create a Client and `GET /clients/` to list clients. Ret
 
 ## Save and reuse a payment method
 
-1. Obtain consent for storage and future charges. Check method support and [create the initial purchase](purchases.md). For an existing Client, replace `client` in the example with `client_id`. Never send both. For Direct Post tokenization, submit `remember_card=on` with the card form. Use `force_recurring` only with explicit consent because it removes the payer's choice.
+1. Obtain consent for storage and future charges. Check method support and [create the initial purchase](purchases.md). For an existing Client, replace `client` in the example with `client_id`. Never send both. On hosted checkout, a token is saved only when the purchase sets `force_recurring: true`; otherwise use Direct Post and submit `remember_card=on` with the card form. Use `force_recurring` only with explicit consent because it removes the payer's choice.
 2. Retrieve the initial Purchase. Only if `is_recurring_token` is true, store its ID as the recurring token, linked to the correct customer and agreement. Never store card credentials.
 3. For each authorized charge, create a **new** purchase. Verify token ownership on the server. Send `POST /purchases/{id}/charge/` with the new ID in the path and `{"recurring_token": "<initial purchase ID>"}` in the body.
 4. Confirm the **new** purchase via `GET /purchases/{id}/` or a verified `purchase.paid` event. HTTP 200 alone does not prove payment. For `pending_charge`, [check the existing purchase](payment-status.md) rather than charging again. For `invalid_recurring_token`, verify the initial purchase and request a new authorization if needed.

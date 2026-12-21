@@ -16,6 +16,8 @@ To install globally for specific agents, for example Claude Code and Cursor:
 npx skills add CHIPAsia/skill -g -a claude-code -a cursor
 ```
 
+If your agent does not pick up the skill automatically, invoke it explicitly by name, for example `/chip-payment-gateway-integration` followed by your request.
+
 ## Try a test payment
 
 Ask your agent:
@@ -34,7 +36,11 @@ For agents that can read project files but do not support the skills CLI, run th
 npx -y github:CHIPAsia/skill
 ```
 
-This copies the skill and its references into `chip-skill/`. Rerunning the command overwrites that folder, so keep your own edits elsewhere. Tell the agent to read `chip-skill/SKILL.md`. To pin a revision, append `#` and a commit SHA to the repository name. The older command `npx -y github:CHIPAsia/skill#v0.1.2` installs only the original single-file skill, without these references.
+This copies the skill and its references into `chip-skill/`. Rerunning the command overwrites that folder, so keep your own edits elsewhere. Tell the agent to read `chip-skill/SKILL.md`. So the agent keeps using it in later sessions, add a line such as the following to your project's `AGENTS.md` or `CLAUDE.md`:
+
+> For CHIP Collect payment tasks, read `chip-skill/SKILL.md`.
+
+To pin a revision, append `#` and a commit SHA or release tag to the repository name. Tags created before this skill layout, such as `v0.1.2`, install only the original single-file skill, without these references. Tags created after it include `references/`, so pinning a newer release tag installs the full skill.
 
 ## References
 

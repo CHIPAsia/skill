@@ -17,7 +17,7 @@ Calculate prices on the server from trusted order data. Send `POST /purchases/` 
 }
 ```
 
-On HTTP 201, store the returned `id` against the local order before sending the customer to `checkout_url`. Do not construct the URL. If creation times out, reconcile the attempt before creating another purchase.
+On HTTP 201, store the returned `id` against the local order before sending the customer to `checkout_url`. Do not construct the URL. If creation times out, do not retry blindly: the Collect API has no endpoint that lists purchases, so a retry can create a duplicate. Send your local order ID in the purchase `reference` (or store it in your own order mapping) when creating the purchase, then look for that reference in the CHIP merchant portal or in [account statements](reporting.md). Create another purchase only after confirming the first attempt did not succeed.
 
 Add these optional top-level fields only when the corresponding routes exist:
 

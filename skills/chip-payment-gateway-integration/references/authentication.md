@@ -1,6 +1,6 @@
 # Authentication
 
-Get the Secret Key from [API keys](https://portal.chip-in.asia/collect/developers/api-keys) and the Brand ID from [Brands](https://portal.chip-in.asia/collect/developers/brands). Select test mode for development. Test and live API keys are separate. Do not infer the mode from a key prefix.
+Get the Secret Key from [API keys](https://portal.chip-in.asia/collect/developers/api-keys) and the Brand ID from [Brands](https://portal.chip-in.asia/collect/developers/brands). Select test mode for development. Test and live API keys are separate, but the same Brand ID is used for both test and live mode. Do not look for a separate test Brand ID. Do not infer the mode from a key prefix.
 
 Use the project's secret manager or an ignored `.env` file. Preserve existing values. Commit only placeholders in `.env.example`:
 

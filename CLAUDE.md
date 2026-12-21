@@ -27,4 +27,4 @@ Expect one skill, the installer and all references in the package, and no differ
 
 ## Releases
 
-Bump the version in `package.json`, update the pinned example in `README.md` and commit. Create an annotated `vX.Y.Z` tag for the release commit and push it with `git push --follow-tags`. Existing tags retain their original layout.
+Bump the version in `package.json`, update the pinned tag in the `README.md` example to the new release tag and commit. Create an annotated `vX.Y.Z` tag for the release commit and push it with `git push --follow-tags`. Existing tags retain their original layout.
