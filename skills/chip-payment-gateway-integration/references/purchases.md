@@ -4,7 +4,7 @@ Use [server credentials](authentication.md). For payment method discovery, call 
 
 ## Hosted checkout
 
-Calculate prices on the server from trusted order data. Send `POST /purchases/` with the merchant's Brand ID and customer details. For MYR, use integer sen. This example charges RM 1.00 in test mode when used with a test key:
+Calculate prices on the server from trusted order data. Send `POST /purchases/` with the merchant's Brand ID and customer details. For MYR, use integer sen. This example charges RM 1.00 in test mode when used with a test key. `quantity` defaults to one. If you set it, send a string.
 
 ```json
 {
@@ -12,7 +12,7 @@ Calculate prices on the server from trusted order data. Send `POST /purchases/` 
   "client": {"email": "test@example.com"},
   "purchase": {
     "currency": "MYR",
-    "products": [{"name": "Test item", "price": 100, "quantity": 1}]
+    "products": [{"name": "Test item", "price": 100}]
   }
 }
 ```

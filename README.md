@@ -34,7 +34,7 @@ For agents that can read project files but do not support the skills CLI, run th
 npx -y github:CHIPAsia/skill
 ```
 
-This copies the skill and its references into `chip-skill/`. Tell the agent to read `chip-skill/SKILL.md`. To pin a revision, append `#` and a commit SHA to the repository name. The older command `npx -y github:CHIPAsia/skill#v0.1.2` installs only the original single-file skill, without these references.
+This copies the skill and its references into `chip-skill/`. Rerunning the command overwrites that folder, so keep your own edits elsewhere. Tell the agent to read `chip-skill/SKILL.md`. To pin a revision, append `#` and a commit SHA to the repository name. The older command `npx -y github:CHIPAsia/skill#v0.1.2` installs only the original single-file skill, without these references.
 
 ## References
 
