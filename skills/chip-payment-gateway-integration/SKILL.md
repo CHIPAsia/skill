@@ -1,13 +1,13 @@
 ---
 name: chip-payment-gateway-integration
-description: Use when integrating or troubleshooting CHIP Collect (chip-in.asia), including test payment links, checkout, purchase status, webhooks, refunds, saved cards, recurring charges, authorization, capture, clients and account statements.
+description: Use for CHIP Collect (chip-in.asia) integrations, troubleshooting, code reviews and payment correctness audits. Covers test payment links, checkout, purchase status, webhooks, refunds, saved cards, recurring charges, authorization, capture, clients and account statements.
 ---
 
 # CHIP Collect
 
 Use this skill for collecting payments, not CHIP Send payouts. If the request is ambiguous, ask whether the merchant wants a test link or an application integration. For an existing platform, check the [official connectors and libraries](https://docs.chip-in.asia/chip-collect/overview/introduction) before building a custom integration.
 
-Read the relevant files relative to this skill. Check the [Collect OpenAPI schema](https://docs.chip-in.asia/openapi/chip-collect.yaml) for the operation, required fields, response and errors before generating code. Use the exact paths, including trailing slashes. If you cannot verify a field, flag it rather than inventing it.
+For a code review or audit, start with the [integration audit](references/audit.md) and complete its checks for every payment path in scope. For other tasks, use the table below. Check the [Collect OpenAPI schema](https://docs.chip-in.asia/openapi/chip-collect.yaml) for the operation, required fields, response and errors before generating code. Use the exact paths, including trailing slashes. If you cannot verify a field, flag it rather than inventing it.
 
 | Task | Read |
 |---|---|
