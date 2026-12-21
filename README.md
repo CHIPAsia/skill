@@ -1,72 +1,49 @@
-# CHIP Collect — Skill
+# CHIP Collect skill
 
-Add the CHIP Collect payment-gateway skill to your project.
+Give a coding agent instructions for integrating [CHIP Collect](https://docs.chip-in.asia/chip-collect/overview/introduction). The skill covers hosted checkout, webhooks, payment verification, refunds, card authorization, recurring payments, clients and account reports.
 
-### Install a skill
+## Install
 
-Hosted directly from the GitHub repo (no npm registry required).
+Run the [skills.sh](https://skills.sh) CLI in your project and select your coding agents:
 
-```bash
-# Latest from the default branch
+```sh
+npx skills add CHIPAsia/skill
+```
+
+To install globally for specific agents, for example Claude Code and Cursor:
+
+```sh
+npx skills add CHIPAsia/skill -g -a claude-code -a cursor
+```
+
+If your agent does not pick up the skill automatically, invoke it explicitly by name, for example `/chip-payment-gateway-integration` followed by your request.
+
+## Try a test payment
+
+Ask your agent:
+
+> Use the CHIP Collect skill to generate a test payment link for RM 1.00. Create a script in my project's language, load CHIP_SECRET_KEY and CHIP_BRAND_ID from an ignored .env file, and show me how to run it and verify payment status.
+
+In the merchant portal, select test mode. Copy your [Secret Key](https://portal.chip-in.asia/collect/developers/api-keys) and [Brand ID](https://portal.chip-in.asia/collect/developers/brands) into the local file. Never paste the secret key into chat or commit it.
+
+Run the script and open the test checkout URL. Complete the simulated payment, then check that the purchase status is `paid`. Generating a link alone does not confirm payment.
+
+## Manual installation
+
+For agents that can read project files but do not support the skills CLI, run this command with Node.js 16.7 or later:
+
+```sh
 npx -y github:CHIPAsia/skill
-
-# Pinned to a specific tag (recommended for production)
-npx -y github:CHIPAsia/skill#v0.1.2
-
-# Pinned to a specific commit
-npx -y github:CHIPAsia/skill#<commit-sha>
 ```
 
-This runs `bin/install.cjs` straight from the repo tarball, which copies `SKILL.md` into a local `chip-skill/` folder.
+This copies the skill and its references into `chip-skill/`. Rerunning the command overwrites that folder, so keep your own edits elsewhere. Tell the agent to read `chip-skill/SKILL.md`. So the agent keeps using it in later sessions, add a line such as the following to your project's `AGENTS.md` or `CLAUDE.md`:
 
-### Expected Output 
+> For CHIP Collect payment tasks, read `chip-skill/SKILL.md`.
 
-Once the command is executed, a SKILL.md file will be generated inside chip-skill folder in your root repository.
+To pin a revision, append `#` and a commit SHA or release tag to the repository name. Tags created before this skill layout, such as `v0.1.2`, install only the original single-file skill, without these references. Tags created after it include `references/`, so pinning a newer release tag installs the full skill.
 
+## References
 
-### Example prompt
-```bash
- Create a dummy payment link,
- The expected output is :
- - chip-env file to store CHIP`s Secret Key and Brand ID
- - executable code that will generate a checkout URL.
- - instructions where to get the credentials 
- - command to execute the code
- use chip-skill/SKILL.md as a reference.
-```
-
-
-### What to do next?
-
-Once the code is generated, insert your CHIP credentials into the env file.
-
-You can test the payment link by running the executable code then clicking the checkout URL generated to make a dummy payment. 
-
-Please use a test mode API key to generate dummy payment link.
-A dummy payment link would not redirect you to a bank page.
-
-Get your credentials here: 
-
-[Refer here for your brand ID](https://portal.chip-in.asia/collect/developers/api-keys)
-
-[Refer here for your API keys](https://portal.chip-in.asia/collect/developers/api-keys)
-
-
-
-
-### What it does
-
-The SKILL.md contains manual instruction for the agent to integrate CHIP payment gateway into your system.
-
-It also contains instruction to generate checkout URL for user to create dummy payment link so the user can test whether the integration succeed or not.
-
-## Source Document
-
-[CHIP API Documentation](https://docs.chip-in.asia/chip-collect/overview/introduction)
-
-[Downloadable CHIP API markdown files](https://notes.chip-in.asia/share/2im42j9bvl/p/chip-collect-api-Npj8FQkPaY)
-
-## Related skills
-
-- [`npx -y github:CHIPAsia/skill`](https://github.com/CHIPAsia/skill) — this one (CHIP Collect)
-- [`npx -y github:CHIPAsia/skill-send`](https://github.com/CHIPAsia/skill-send) — CHIP Send (payouts)
+- [CHIP Collect API schema](https://docs.chip-in.asia/openapi/chip-collect.yaml)
+- [CHIP's test payment guide](https://docs.chip-in.asia/chip-collect/overview/vibe-coding-guide)
+- [CHIP Send skill for payouts](https://github.com/CHIPAsia/skill-send)

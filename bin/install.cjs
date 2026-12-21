@@ -1,10 +1,8 @@
 #! /usr/bin/env node
 const fs = require('fs');
 const path = require('path');
-const src = path.join(__dirname, '../SKILL.md');
-const dest = path.join(process.cwd(), "chip-skill", "SKILL.md")
-const relativeDest = path.relative(process.cwd(), dest);
+const src = path.join(__dirname, '../skills/chip-payment-gateway-integration');
 
-fs.mkdirSync(path.dirname(dest), { recursive: true });
-fs.copyFileSync(src, dest);
-console.log(`Added CHIP Payment Gateway skill to ${relativeDest}`);
+fs.rmSync('chip-skill', { recursive: true, force: true });
+fs.cpSync(src, 'chip-skill', { recursive: true });
+console.log('Added CHIP Collect skill to chip-skill/SKILL.md');
