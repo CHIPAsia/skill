@@ -3,7 +3,7 @@
   "version": "0.1.2",
   "description": "Add CHIP Payment Gateway skill for integration",
   "files": [
-    "SKILL.md",
+    "skills/",
     "bin/"
   ],
   "license": "MIT",

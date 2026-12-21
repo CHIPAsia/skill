@@ -2,9 +2,22 @@
 
 Add the CHIP Collect payment-gateway skill to your project.
 
-### Install a skill
+### Install the skill (any coding agent)
 
-Hosted directly from the GitHub repo (no npm registry required).
+Use the [skills.sh](https://skills.sh) CLI. It detects your agents (Claude Code, Cursor, Codex, GitHub Copilot, Gemini CLI, OpenCode, Windsurf, and more) and installs the skill where each one looks for it.
+
+```bash
+npx skills add CHIPAsia/skill
+
+# Install globally, for specific agents only
+npx skills add CHIPAsia/skill -g -a claude-code -a cursor
+```
+
+The agent then loads the skill on its own when you ask it to integrate CHIP.
+
+### Alternative: copy the file into your project
+
+For agents the skills CLI does not support, copy the file and point the agent at it.
 
 ```bash
 # Latest from the default branch
@@ -17,11 +30,8 @@ npx -y github:CHIPAsia/skill#v0.1.2
 npx -y github:CHIPAsia/skill#<commit-sha>
 ```
 
-This runs `bin/install.cjs` straight from the repo tarball, which copies `SKILL.md` into a local `chip-skill/` folder.
+This runs `bin/install.cjs` straight from the repo tarball, which copies the skill into a local `chip-skill/SKILL.md`.
 
-### Expected Output 
-
-Once the command is executed, a SKILL.md file will be generated inside chip-skill folder in your root repository.
 
 
 ### Example prompt
