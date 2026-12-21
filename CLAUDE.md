@@ -59,13 +59,6 @@ There is nothing to build, lint, or test. The day-to-day operations are:
   npx skills add . --list
   # → the skills CLI should discover chip-payment-gateway-integration
   ```
-- **Verify the installer output is current** (regenerate then diff):
-  ```bash
-  node bin/install.cjs
-  # The diff check from prior versions is no longer applicable:
-  # chip-skill/SKILL.md is gitignored, so it isn't in the repo to diff against.
-  # Trust the installer — that's its job.
-  ```
 - **Cut a new version** (merchants pin to tags via the `#vX.Y.Z` install form):
   ```bash
   # 1. bump "version" in package.json
