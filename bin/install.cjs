@@ -1,34 +1,52 @@
 #! /usr/bin/env node
 const fs = require('fs');
 const path = require('path');
-const src = path.join(__dirname, '..', 'SKILL.md');
-const skillDir = path.join(process.cwd(), 'chip-skill');
-const dest = path.join(skillDir, 'SKILL.md');
-const relativeDest = path.relative(process.cwd(), dest);
 
-function install() {
-  let dirStat;
+const srcRoot = path.join(__dirname, '..', 'skills', 'chip-payment-gateway-integration');
+const destRoot = path.join(process.cwd(), 'chip-skill');
+const O_NOFOLLOW = fs.constants.O_NOFOLLOW || 0;
+
+function relative(p) {
+  return path.relative(process.cwd(), p) || '.';
+}
+
+function assertRealDirectory(p, label) {
+  let stat;
   try {
-    dirStat = fs.lstatSync(skillDir);
+    stat = fs.lstatSync(p);
+  } catch (err) {
+    if (err.code === 'ENOENT') return false;
+    throw err;
+  }
+  if (stat.isSymbolicLink() || !stat.isDirectory()) {
+    throw new Error(`Refusing to install: ${label} is not a real directory`);
+  }
+  return true;
+}
+
+function ensureRealDirectory(p) {
+  if (assertRealDirectory(p, `"${relative(p)}"`)) return;
+  try {
+    fs.mkdirSync(p);
+  } catch (err) {
+    if (err.code !== 'EEXIST') throw err;
+  }
+  if (!assertRealDirectory(p, `"${relative(p)}"`)) {
+    throw new Error(`Refusing to install: "${relative(p)}" could not be created`);
+  }
+}
+
+function copyFile(src, dest) {
+  let destStat;
+  try {
+    destStat = fs.lstatSync(dest);
   } catch (err) {
     if (err.code !== 'ENOENT') throw err;
-    fs.mkdirSync(skillDir);
-    dirStat = fs.lstatSync(skillDir);
   }
-  if (dirStat.isSymbolicLink() || !dirStat.isDirectory()) {
-    throw new Error('Refusing to install: existing "chip-skill" is not a real directory');
+  if (destStat && (destStat.isSymbolicLink() || !destStat.isFile())) {
+    throw new Error(`Refusing to overwrite ${relative(dest)}: existing path is not a regular file`);
   }
 
-  try {
-    const destStat = fs.lstatSync(dest);
-    if (destStat.isSymbolicLink() || !destStat.isFile()) {
-      throw new Error(`Refusing to overwrite ${relativeDest}: existing path is not a regular file`);
-    }
-  } catch (err) {
-    if (err.code !== 'ENOENT') throw err;
-  }
-
-  const O_NOFOLLOW = fs.constants.O_NOFOLLOW || 0;
   const fd = fs.openSync(
     dest,
     fs.constants.O_WRONLY | fs.constants.O_CREAT | fs.constants.O_TRUNC | O_NOFOLLOW,
@@ -36,13 +54,39 @@ function install() {
   );
   try {
     if (!fs.fstatSync(fd).isFile()) {
-      throw new Error(`Refusing to write ${relativeDest}: target is not a regular file`);
+      throw new Error(`Refusing to write ${relative(dest)}: target is not a regular file`);
     }
     fs.writeFileSync(fd, fs.readFileSync(src));
   } finally {
     fs.closeSync(fd);
   }
-  console.log(`Added CHIP Payment Gateway skill to ${relativeDest}`);
+}
+
+function copyDir(src, dest) {
+  ensureRealDirectory(dest);
+
+  for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
+    const srcPath = path.join(src, entry.name);
+    const destPath = path.join(dest, entry.name);
+    if (entry.isSymbolicLink()) {
+      throw new Error(`Refusing to install: source entry "${relative(srcPath)}" is a symlink`);
+    }
+    if (entry.isDirectory()) {
+      copyDir(srcPath, destPath);
+    } else if (entry.isFile()) {
+      copyFile(srcPath, destPath);
+    } else {
+      throw new Error(`Refusing to install: source entry "${relative(srcPath)}" is not a file or directory`);
+    }
+  }
+}
+
+function install() {
+  if (!assertRealDirectory(srcRoot, `"${relative(srcRoot)}"`)) {
+    throw new Error(`Refusing to install: source directory "${relative(srcRoot)}" is missing`);
+  }
+  copyDir(srcRoot, destRoot);
+  console.log('Added CHIP Collect skill to chip-skill/SKILL.md');
 }
 
 try {

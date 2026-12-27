@@ -1,0 +1,10 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "CHIP Collect",
+      "description": "Integrate and review CHIP payments, from checkout and webhooks to refunds and recurring charges.",
+      "skills": ["chip-payment-gateway-integration"]
+    }
+  ]
+}
