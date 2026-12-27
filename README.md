@@ -11,7 +11,7 @@ Hosted directly from the GitHub repo (no npm registry required).
 npx -y github:CHIPAsia/skill
 
 # Pinned to a specific tag (recommended for production)
-npx -y github:CHIPAsia/skill#v0.1.2
+npx -y github:CHIPAsia/skill#v0.1.3
 
 # Pinned to a specific commit
 npx -y github:CHIPAsia/skill#<commit-sha>
