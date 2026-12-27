@@ -33,14 +33,21 @@ Run the script and open the test checkout URL. Complete the simulated payment, t
 For agents that can read project files but do not support the skills CLI, run this command with Node.js 16.7 or later:
 
 ```sh
+# Latest from the default branch
 npx -y github:CHIPAsia/skill
+
+# Pinned to a release tag (recommended)
+npx -y github:CHIPAsia/skill#v0.2.0
+
+# Pinned to a specific commit
+npx -y github:CHIPAsia/skill#<commit-sha>
 ```
 
-This copies the skill and its references into `chip-skill/`. Rerunning the command overwrites that folder, so keep your own edits elsewhere. Tell the agent to read `chip-skill/SKILL.md`. So the agent keeps using it in later sessions, add a line such as the following to your project's `AGENTS.md` or `CLAUDE.md`:
+This copies the skill and its references into `chip-skill/`, updating the skill files there. Other files in `chip-skill/` are left untouched, and the installer refuses to write through symlinks. Tell the agent to read `chip-skill/SKILL.md`. So the agent keeps using it in later sessions, add a line such as the following to your project's `AGENTS.md` or `CLAUDE.md`:
 
 > For CHIP Collect payment tasks, read `chip-skill/SKILL.md`.
 
-To pin a revision, append `#` and a commit SHA or release tag to the repository name. Tags created before this skill layout, such as `v0.1.2`, install only the original single-file skill, without these references. Tags created after it include `references/`, so pinning a newer release tag installs the full skill.
+To pin a revision, append `#` and a commit SHA or release tag to the repository name. Tags before this layout, up through `v0.1.3`, install only the original single-file skill without these references. `v0.2.0` and later include `references/`, so pinning a newer release tag installs the full skill.
 
 ## References
 

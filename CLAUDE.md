@@ -8,6 +8,7 @@ Check API changes against the [CHIP Collect introduction](https://docs.chip-in.a
 
 - `npx skills add CHIPAsia/skill` installs the skill for supported agents.
 - `npx -y github:CHIPAsia/skill` runs `bin/install.cjs` to copy the same directory to `./chip-skill/`. This generated copy is gitignored. Do not edit it.
+- The installer must refuse symlinked targets and non-regular files, and must not delete or overwrite unrelated files in `chip-skill/`. Keep the `lstat`/`O_NOFOLLOW` checks when changing the layout.
 - Keep `README.md`, the installer and the `package.json` files list in sync when changing the layout. No build, dependencies or npm publish step are needed.
 
 ## Verify locally
