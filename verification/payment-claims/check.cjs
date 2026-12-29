@@ -1,8 +1,10 @@
 const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
+const { join } = require('node:path');
 const { DatabaseSync } = require('node:sqlite');
 
-const guide = readFileSync('skills/chip-payment-gateway-integration/references/operations.md', 'utf8');
+const guidePath = join(__dirname, '../../skills/chip-payment-gateway-integration/references/operations.md');
+const guide = readFileSync(guidePath, 'utf8').replace(/\r\n/g, '\n');
 const sql = guide.match(/^```sql\n([^]+?)\n```/m)?.[1];
 assert.ok(sql, 'Missing payment claim SQL in operations.md');
 

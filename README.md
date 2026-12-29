@@ -49,6 +49,14 @@ This copies the skill and its references into `chip-skill/`, updating the skill 
 
 To pin a revision, append `#` and a commit SHA or release tag to the repository name. Tags before this layout, up through `v0.1.3`, install only the original single-file skill without these references. `v0.2.0` and later include `references/`, so pinning a newer release tag installs the full skill.
 
+## Check the payment approval example
+
+From a source checkout, run the [payment claim check](verification/payment-claims/SKILL.md) with Node.js 26.15.1. It uses in-memory SQLite and needs no agent or CHIP credentials.
+
+```sh
+node verification/payment-claims/check.cjs
+```
+
 ## References
 
 - [CHIP Collect API schema](https://docs.chip-in.asia/openapi/chip-collect.yaml)

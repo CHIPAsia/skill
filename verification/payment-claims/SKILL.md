@@ -9,15 +9,15 @@ metadata:
 
 One unexpired approval permits one claim with the exact approved terms. A second claim can charge a customer twice or refund more than the merchant approved.
 
-From the repository root, use Node.js 26.15.1 with its built-in SQLite:
+Run this check from a source checkout with Node.js 26.15.1 and its built-in SQLite. No agent, dependencies or CHIP credentials are required. From the repository root:
 
 ```sh
-node .pi/skills/payment-claims/check.cjs
+node verification/payment-claims/check.cjs
 ```
 
 ## Coverage
 
-Last synchronized at `0c53221a64c3ef74b8ee8c82f80545c203db32b7`. Compare that commit with the working tree for `skills/chip-payment-gateway-integration/references/operations.md` (Authorize and send once), its caller in `references/recurring.md` (Save and reuse a payment method), and this folder.
+Last synchronized at `c6434b9b8e2eabb5d99a6b9d0915be5899513add`. Compare that commit with the working tree for `skills/chip-payment-gateway-integration/references/operations.md` (Authorize and send once), its caller in `references/recurring.md` (Save and reuse a payment method), and this folder.
 
 `check.cjs` runs the first SQL block in operations.md against one SQLite row with a unique action ID. It checks the returned ID and persisted state after each of two ordered attempts. Each of the five parameters has a matching and a mismatching value. It covers four operations and eight starting cases, including an expired approval and one due at the current second.
 
