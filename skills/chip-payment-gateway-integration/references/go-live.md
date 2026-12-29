@@ -5,4 +5,4 @@
 - Configure [live credentials](authentication.md) in the production secret store. Confirm the Brand ID and enabled methods. Keep test scripts and secrets out of production.
 - Create live [webhooks](webhooks.md) separately. Check subscription events, public HTTPS routes, signing keys and any per-purchase success callback. Reject test purchases in production.
 - Check that logs exclude credentials, payment details and customer payloads. Monitor failed deliveries and unresolved purchases. Define who reconciles them.
-- Obtain merchant approval before deploying or making a real charge.
+- Obtain merchant approval before deploying. The merchant makes any real charge, not the agent.

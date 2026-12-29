@@ -34,6 +34,8 @@ For Direct Post, review the [purchase reference](https://docs.chip-in.asia/chip-
 
 ## Other purchase actions
 
+Use these in application code, and follow the [limits on what the agent runs](../SKILL.md#limits-on-what-the-agent-runs).
+
 - `POST /purchases/{id}/cancel/` cancels an eligible pending purchase. A browser return does not cancel it.
 - `POST /purchases/{id}/resend_invoice/` resends an invoice.
 - `POST /purchases/{id}/mark_as_paid/` records a manual payment. It does not collect funds. Use only for explicitly authorized manual reconciliation, never to resolve a missing notification.

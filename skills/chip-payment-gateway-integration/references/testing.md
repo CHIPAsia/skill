@@ -1,5 +1,7 @@
 # Test a payment link
 
+Before sending anything, check how the key or tool is described. If it is live, do not create the purchase to find out. Stop and ask for a test key.
+
 Use [test credentials](authentication.md) and the [checkout request](purchases.md). No public server is needed to open a hosted checkout. Omit callbacks and redirects for this test.
 
 Minimal request with a test key:

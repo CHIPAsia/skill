@@ -1,6 +1,8 @@
 # Card authorization and refunds
 
-Check method support before [creating the purchase](purchases.md). Confirm the intended order, amount and merchant authorization before moving money. Serialize competing actions on the same purchase. If a request times out, [retrieve the purchase](payment-status.md) before deciding whether to retry.
+Check method support before [creating the purchase](purchases.md). These endpoints move money. Use them in application code, and follow the [limits on what the agent runs](../SKILL.md#limits-on-what-the-agent-runs).
+
+In the code you write, allow only authenticated, authorized staff or a defined business rule to trigger each action. Check the order and amount on the server, and record who approved it. Serialize competing actions on the same purchase. If a request times out, [retrieve the purchase](payment-status.md) before deciding whether to retry.
 
 ## Reserve or verify a card
 

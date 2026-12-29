@@ -1,5 +1,7 @@
 # Clients and recurring payments
 
+Use these endpoints in application code, and follow the [limits on what the agent runs](../SKILL.md#limits-on-what-the-agent-runs).
+
 Use `POST /clients/` to create a Client and `GET /clients/` to list clients. Retrieve with `GET /clients/{id}/`, replace with `PUT /clients/{id}/` or edit fields with `PATCH /clients/{id}/`. Confirm intent before `DELETE /clients/{id}/`. Do not confuse a Client ID with a Purchase ID.
 
 ## Save and reuse a payment method
