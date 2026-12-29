@@ -1,6 +1,23 @@
 # Card authorization and refunds
 
-Check method support before [creating the purchase](purchases.md). Confirm the intended order, amount and merchant authorization before moving money. Serialize competing actions on the same purchase. If a request times out, [retrieve the purchase](payment-status.md) before deciding whether to retry.
+Check method support before [creating the purchase](purchases.md). These endpoints move money. Use them in application code, and follow the [limits on what the agent runs](../SKILL.md#limits-on-what-the-agent-runs).
+
+## Authorize and send once
+
+For each charge, capture, release or refund, require an authorized operator or a valid merchant policy backed by customer consent where applicable. Record who approved what. Bind approval to the merchant, environment, order, purchase, operation, currency and exact amount in minor units. For a release, record the full hold amount. Check current eligibility and ownership on the server. Reject changed terms, expired approvals and invalid partial amounts. Never drop an amount to retry as a full operation.
+
+Give each business action one durable, unique `action_id`, not a new ID per HTTP request. Enforce uniqueness for the business intent, such as one subscription period or one refund request. Serialize competing actions on the purchase and reserve the available balance in the same transaction. Block conflicting actions while the outcome is unclear.
+
+Example for SQLite 3.38 or later. Scope the immutable approval to the correct merchant and environment. Store `expires_at` as integer Unix seconds. Check expiry in the claim itself. Bind the five values in the order shown. Only the worker that gets a row **and commits successfully** may send the approved request once. Disable transport retries.
+
+```sql
+UPDATE payment_actions SET state = 'sending'
+WHERE action_id = ? AND state = 'approved' AND expires_at > unixepoch()
+  AND purchase_id = ? AND operation = ? AND amount = ? AND currency = ?
+RETURNING action_id;
+```
+
+A duplicate gets no row. Return the stored outcome instead of sending again. After a crash, timeout or pending response, keep the claim and [reconcile](payment-status.md) against verified gateway evidence. Never reset it to `approved`. An unchanged purchase status does not prove failure. If the result remains unknown, stop for merchant review. Require proof of non-execution and fresh authorization before a replacement attempt.
 
 ## Reserve or verify a card
 

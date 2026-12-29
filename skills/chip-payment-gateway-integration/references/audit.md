@@ -19,4 +19,6 @@
 
 3. For notifications, read [Webhooks](webhooks.md). Check the signing key, raw-body verification and each event name and payload against the Collect schema. Trace duplicate delivery and a failed database write through the HTTP response. Check that retries cannot repeat fulfillment and that a success response means the work is durable.
 
-4. Mark each applicable check **pass**, **fail** or **unverified** per path. For failures, cite the condition, consequence and smallest fix. For unverified checks, name the missing evidence. If the user requests findings only, report just the risks after completing the checklist.
+4. For [money movement](operations.md#authorize-and-send-once), trace approval through the outbound request. Simulate a changed amount, concurrent submissions, a crash after commit and a timeout after gateway acceptance. Fail if changed terms reach CHIP, a retry can send twice, or unresolved funds become available again. For recurring charges, race two workers for the same billing period.
+
+5. Mark each applicable check **pass**, **fail** or **unverified** per path. For failures, cite the condition, consequence and smallest fix. For unverified checks, name the missing evidence. If the user requests findings only, report just the risks after completing the checklist.
