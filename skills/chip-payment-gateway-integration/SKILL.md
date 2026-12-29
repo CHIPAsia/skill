@@ -9,11 +9,11 @@ Use this skill to build, test and review code that collects payments, not for CH
 
 ## Limits on what the agent runs
 
-These limits apply to requests the agent sends itself, by any tool, script or command. They do not limit the application code it writes.
+Apply these limits to every tool, command, script and delegated task. You can write integration code. Do not run it against live accounts to test it.
 
-- **Live account:** send only `GET` requests and [statement exports](references/reporting.md). Never create (not even a requested test link), charge, capture, release, refund, cancel, mark as paid or delete anything, even when asked or given approval. Give the merchant the exact request or script to review and run, or direct them to the [merchant portal](https://portal.chip-in.asia). State the purchase ID, amount and currency it affects.
-- **Test account:** send only the operations the user asked for. Before changing an existing purchase, retrieve it and require `is_test: true`.
-- **Mode unknown:** treat the account as live. The one exception is a requested test payment link when nothing identifies the key's mode. Create the unpaid purchase and [check `is_test`](references/testing.md) in the response.
+- **Live account:** Only read authorized data with `GET` or start a specifically requested [statement export](references/reporting.md). Never change a live purchase, create a test link with a live key, or move money, even with approval in chat. For a live transaction, summarize the action, purchase ID, amount and currency for the merchant to verify in their authorized workflow. Do not provide a ready-to-run live command or script.
+- **Test account:** Only perform requested operations through a trusted tool or environment explicitly configured for test credentials. A request for a test is not evidence of test mode. Before changing an existing purchase, retrieve it and require `is_test: true`.
+- **Unknown or conflicting mode:** Do not send any writes, including statement exports or test links. Never create a purchase to discover the mode. Ask the merchant to configure test credentials locally, never to share a key.
 
 ## Choose a guide
 
